@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Source Astro — News</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font:13px/1.45 Verdana,Arial,sans-serif;background:#fff;color:#222}
 a{color:#900;text-decoration:none}a:hover{text-decoration:underline}
-#hd{background:#05060a url('data:image/svg+xml;utf8,<svg xmlns="http://w3.org" width="120" height="80"><circle cx="15" cy="18" r="1" fill="%23fff" opacity=".6"/><circle cx="75" cy="52" r="1.2" fill="%23aaf" opacity=".5"/><circle cx="105" cy="22" r=".8" fill="%23fff" opacity=".7"/></svg>');color:#fff;padding:10px 16px 6px;border-bottom:3px solid #900;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap}
+#hd{background:#05060a radial-gradient(circle at 20% 30%,#1a1f36 0%,#05060a 65%);color:#fff;padding:10px 16px 6px;border-bottom:3px solid #900;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap}
 .logo{font:900 32px/1 Impact,"Arial Black",sans-serif;letter-spacing:1px;display:flex;align-items:center;gap:6px}
 .logo .sub{font:400 18px Georgia,serif;margin-left:10px;color:#eee}
 .tag{color:#d22;font:700 10px/1.2 monospace;margin-top:3px;letter-spacing:.5px}
@@ -17,7 +18,7 @@ a{color:#900;text-decoration:none}a:hover{text-decoration:underline}
 #wrap{display:flex;max-width:1180px;margin:0 auto;padding:12px}
 #sb{width:175px;flex-shrink:0;padding-right:14px;border-right:1px solid #e0e0e0}
 #sb h3{font-size:12px;color:#111;border-bottom:1px solid #ccc;margin:10px 0 5px;padding-bottom:2px;text-align:center}
-#sb ul{list-style:none}#sb li{font-size:11px;margin:3px 0}#sb li::before{content:"» ";color:#900}
+#sb ul{list-style:none}#sb li{font-size:11px;margin:3px 0}#sb li::before{content:"\00BB  ";color:#900}
 #mn{flex:1;padding:0 18px}
 article{margin-bottom:22px;padding-bottom:14px;border-bottom:1px dashed #ccc}
 article h2{font-size:16px;color:#222;background:#f4f4f6;border-left:4px solid #900;padding:4px 8px;margin-bottom:8px}
@@ -30,8 +31,8 @@ article p{margin-bottom:7px;color:#333}
 <body>
 <header id="hd">
   <div>
-    <div class="logo">SOURCE <svg width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="#900"/><ellipse cx="12" cy="12" rx="11" ry="4" fill="none" stroke="#fff" stroke-width="1.5" transform="rotate(-25 12 12)"/></svg> ASTRO <span class="sub" id="t-sec">News</span></div>
-    <div class="tag" id="t-tag">STFU!!!! YOU ARE INSTALLER!! Your system. Your rules. Your responsibility.</div>
+    <div class="logo">SOURCE <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="#900"/><ellipse cx="12" cy="12" rx="11" ry="4" fill="none" stroke="#fff" stroke-width="1.5" transform="rotate(-25 12 12)"/></svg> ASTRO <span class="sub" id="t-sec">News</span></div>
+    <div class="tag">STFU!!!! YOU ARE INSTALLER!! Your system. Your rules. Your responsibility.</div>
   </div>
   <div class="nav">
     <div class="langs" id="lang-bar"></div>
