@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Source Astro — Source-Based GNU/Linux Distribution</title>
+  <meta name="description" content="Source Astro — Lightweight, independent source-based GNU/Linux distribution built from scratch. STFU!!!! YOU ARE INSTALLER!!">
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --bg-panel: #12161f;
+      --border: #252c3d;
+      --text: #d8dee9;
+      --muted: #818cf8;
+      --dim: #7b849b;
+      --accent: #a78bfa;
+      --ok: #34d399;
+      --no: #f87171;
+      --warn: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    header {
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .ascii-banner {
+      color: var(--accent);
+      font-size: 0.72rem;
+      line-height: 1.15;
+      overflow-x: auto;
+      margin-bottom: 1rem;
+      white-space: pre;
+    }
+
+    .slogan {
+      color: var(--warn);
+      font-weight: bold;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.4rem;
+    }
+
+    .philosophy {
+      color: var(--dim);
+      font-size: 0.92rem;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.2rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--border);
+      font-size: 0.9rem;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+      color: var(--accent);
+    }
+
+    section {
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      color: var(--accent);
+      font-size: 1.15rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.4rem;
+    }
+
+    h2::before {
+      content: ":: ";
+      color: var(--dim);
+    }
+
+    p {
+      margin-bottom: 0.9rem;
+      font-size: 0.92rem;
+    }
+
+    ul {
+      list-style: none;
+      margin-bottom: 0.8rem;
+    }
+
+    ul li {
+      font-size: 0.92rem;
+      margin-bottom: 0.45rem;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+
+    ul li::before {
+      content: ">";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-top: 0.5rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.75rem;
+      text-align: left;
+    }
+
+    th {
+      background: #171c28;
+      color: var(--accent);
+    }
+
+    .grid-tools {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 0.6rem;
+    }
+
+    .tool-card {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 1rem;
+    }
+
+    .tool-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.4rem;
+    }
+
+    .tool-name {
+      color: var(--accent);
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    .lang-badge {
+      font-size: 0.75rem;
+      padding: 0.1rem 0.45rem;
+      border: 1px solid var(--border);
+      color: var(--warn);
+    }
+
+    .tool-desc {
+      font-size: 0.85rem;
+      color: var(--text);
+      margin: 0;
+    }
+
+    pre.terminal {
+      background: #07090d;
+      border: 1px solid var(--border);
+      padding: 1rem;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      margin-top: 0.6rem;
+    }
+
+    .ok { color: var(--ok); font-weight: bold; }
+    .no { color: var(--no); font-weight: bold; }
+    .cmd { color: var(--muted); }
+
+    .download-box {
+      border: 1px solid var(--accent);
+      background: #0d1018;
+      padding: 1rem;
+      margin-top: 0.6rem;
+    }
+
+    .download-box a {
+      color: var(--ok);
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .download-box a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--dim);
+      font-size: 0.82rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="ascii-banner"> ____   ___  _   _ ____   ____ _____      _    ____ _____ ____   ___  
+/ ___| / _ \| | | |  _ \ / ___| ____|    / \  / ___|_   _|  _ \ / _ \ 
+\___ \| | | | | | | |_) | |   |  _|     / _ \ \___ \ | | | |_) | | | |
+ ___) | |_| | |_| |  _ &lt;| |___| |___   / ___ \ ___) || | |  _ &lt;| |_| |
+|____/ \___/ \___/|_| \_\\____|_____| /_/   \_\____/ |_| |_| \_\\___/ </div>
+      <div class="slogan">SOURCE ASTRO — STFU!!!! YOU ARE INSTALLER!!</div>
+      <div class="philosophy">Your system. Your rules. Your responsibility.</div>
+
+      <nav>
+        <a href="#philosophy">[Philosophy]</a>
+        <a href="#specs">[Architecture]</a>
+        <a href="#astro">[Astro Manager]</a>
+        <a href="#releases">[Stage Releases]</a>
+        <a href="#install">[Manual Install]</a>
+      </nav>
+    </header>
+
+    <section id="philosophy">
+      <h2>Core Philosophy</h2>
+      <p>
+        <strong>Source Astro</strong> is an independent, source-based GNU/Linux distribution built from scratch in the spirit of Linux From Scratch, Gentoo, and Exherbo.
+      </p>
+      <ul>
+        <li><strong>The user commands. The system obeys.</strong> No graphical wizards, no installation profiles, no silent presets.</li>
+        <li><strong>Intentional Hell Mode.</strong> Releases ship strictly as a dry root filesystem tarball (<code>.tar.xz</code>) without a kernel, bootloader, initramfs, or pre-filled <code>/etc/fstab</code>.</li>
+        <li><strong>Engineering discipline.</strong> Hardcore manual control backed by ACID-transactional package state, SHA-256 verification, and deterministic builds.</li>
+      </ul>
+    </section>
+
+    <section id="specs">
+      <h2>System Specifications</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>Specification</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Base Architecture</td>
+            <td>Independent, built from scratch (LFS-style, x86_64)</td>
+          </tr>
+          <tr>
+            <td>Package Model</td>
+            <td>Source-based with declarative recipes and conditional <code>USE</code> flags</td>
+          </tr>
+          <tr>
+            <td>Package Manager</td>
+            <td><strong>Astro</strong> (Polyglot C + Python + Lua + Rust + POSIX sh)</td>
+          </tr>
+          <tr>
+            <td>Init System</td>
+            <td><strong>SysVinit</strong> (Strictly no <code>systemd</code>)</td>
+          </tr>
+          <tr>
+            <td>C Library</td>
+            <td><strong>glibc</strong></td>
+          </tr>
+          <tr>
+            <td>Filesystem Hierarchy</td>
+            <td>Classic split FHS (<code>/bin</code>, <code>/sbin</code>, <code>/lib</code> separate from <code>/usr/*</code>)</td>
+          </tr>
+          <tr>
+            <td>Kernel &amp; Bootloader</td>
+            <td>User-compiled and user-configured (<code>dracut</code> optional)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="astro">
+      <h2>The Astro Package Ecosystem</h2>
+      <p>
+        All Astro tools synchronize against a unified SQLite ACID state database (<code>/var/db/astro/state.db</code>) driven by <code>libastrocore.so</code>.
+      </p>
+      <div class="grid-tools">
+        <div class="tool-card">
+          <div class="tool-header">
+            <span class="tool-name">astro-core</span>
+            <span class="lang-badge">C + SQLite</span>
+          </div>
+          <p class="tool-desc">Transactional engine, SHA-256 integrity verifier, file collision blocker, and atomic DESTDIR committer.</p>
+        </div>
+        <div class="tool-card">
+          <div class="tool-header">
+            <span class="tool-name">astro</span>
+            <span class="lang-badge">Python</span>
+          </div>
+          <p class="tool-desc">Declarative <code>recipe.py</code> parser, topological dependency solver, and USE-flag resolver.</p>
+        </div>
+        <div class="tool-card">
+          <div class="tool-header">
+            <span class="tool-name">jupiter</span>
+            <span class="lang-badge">Lua</span>
+          </div>
+          <p class="tool-desc">Executes fetch, unpack, patch, configure, compile, and DESTDIR staging pipelines.</p>
+        </div>
+        <div class="tool-card">
+          <div class="tool-header">
+            <span class="tool-name">big-bounce</span>
+            <span class="lang-badge">Rust</span>
+          </div>
+          <p class="tool-desc">System-wide universe recompiler—rebuilds packages when recipes or USE flags shift.</p>
+        </div>
+        <div class="tool-card">
+          <div class="tool-header">
+            <span class="tool-name">blackhole</span>
+            <span class="lang-badge">POSIX sh</span>
+          </div>
+          <p class="tool-desc">Strict POSIX package annihilator—checks reverse dependencies and purges tracked files.</p>
+        </div>
+        <div class="tool-card">
+          <div class="tool-header">
+            <span class="tool-name">comet</span>
+            <span class="lang-badge">Rust</span>
+          </div>
+          <p class="tool-desc">Repository synchronizer and cryptographic recipe checksum validator.</p>
+        </div>
+        <div class="tool-card">
+          <div class="tool-header">
+            <span class="tool-name">huble</span>
+            <span class="lang-badge">Pure C</span>
+          </div>
+          <p class="tool-desc">High-speed repository auditor displaying installed vs. uninstalled status.</p>
+        </div>
+      </div>
+
+      <pre class="terminal"><span class="cmd">$ huble</span>
+<span class="ok">[OK]</span> core/glibc-2.40
+<span class="ok">[OK]</span> core/sysvinit-3.10
+<span class="ok">[OK]</span> core/zlib-1.3.1
+<span class="no">[NO]</span> core/linux-kernel-6.12
+<span class="no">[NO]</span> boot/grub-2.12</pre>
+    </section>
+
+    <section id="releases">
+      <h2>Stage Releases &amp; Integrity</h2>
+      <p>
+        Official stage tarballs are distributed as dry root filesystems. Always verify cryptographic hashes before extraction.
+      </p>
+      <div class="download-box">
+        <div><strong>Latest Dry Stage3 Tarball:</strong> <a href="#releases">source-astro-rootfs-x86_64-dry.tar.xz</a></div>
+        <div><strong>Checksums:</strong> <a href="#releases">SHA256SUMS</a></div>
+      </div>
+      <pre class="terminal"><span class="cmd">$ sha256sum -c SHA256SUMS</span>
+source-astro-rootfs-x86_64-dry.tar.xz: OK</pre>
+    </section>
+
+    <section id="install">
+      <h2>Manual Deployment Overview</h2>
+      <pre class="terminal"><span class="cmd"># 1. Partition &amp; mount target filesystem at /mnt/astro</span>
+<span class="cmd"># 2. Extract the dry rootfs preserving numeric permissions</span>
+tar -xJpf source-astro-rootfs-x86_64-dry.tar.xz -C /mnt/astro --numeric-owner
+
+<span class="cmd"># 3. Bind virtual filesystems &amp; enter chroot</span>
+mount --bind /dev /mnt/astro/dev
+mount -t proc proc /mnt/astro/proc
+mount -t sysfs sysfs /mnt/astro/sys
+chroot /mnt/astro /bin/bash -l
+
+<span class="cmd"># 4. Bootstrap Astro, configure /etc/fstab, compile your kernel &amp; install bootloader</span></pre>
+    </section>
+
+    <footer>
+      Source Astro Project — Independent Source-Based GNU/Linux. No systemd. No hand-holding.
+    </footer>
+  </div>
+</body>
+</html>
